@@ -1,0 +1,391 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Psicoandino — Portal de Notas&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ====== ESTILOS ====== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ====== PALETA PSICOANDINA ======</p>
+<p class="p1"><span class="Apple-converted-space">       </span>navy: #02223B</p>
+<p class="p1"><span class="Apple-converted-space">       </span>terracota: #C75B4B</p>
+<p class="p1"><span class="Apple-converted-space">       </span>mustard: #E3B23C</p>
+<p class="p1"><span class="Apple-converted-space">       </span>teal: #0E8A7A</p>
+<p class="p1"><span class="Apple-converted-space">       </span>paper: #F7F3EE</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--navy:#02223B;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--terracota:#C75B4B;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--mustard:#E3B23C;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--teal:#0E8A7A;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--paper:#F7F3EE;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--glass: rgba(255,255,255,0.06);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--muted: rgba(2,34,59,0.75);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--card-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--shadow: 0 6px 18px rgba(2,34,59,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--paper),#fff 40%);color:var(--navy)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body::before{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>content:'';position:fixed;inset:0;pointer-events:none;opacity:0.06;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-image:radial-gradient(circle at 10% 10%, var(--terracota) 0, transparent 30%),</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>linear-gradient(120deg, rgba(14,138,122,0.02), transparent 30%);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>mix-blend-mode:overlay;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>header{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>position:sticky;top:0;z-index:30;background:linear-gradient(90deg,var(--navy),#053252 80%);color:white;padding:14px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display:flex;align-items:center;gap:16px;box-shadow:0 4px 12px rgba(2,34,59,0.18)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.brand{display:flex;align-items:center;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.logo{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(180deg,var(--terracota),var(--mustard));font-weight:700;color:white;font-size:18px;box-shadow:var(--shadow)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.title{font-size:18px;letter-spacing:0.6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>nav{margin-left:auto;display:flex;gap:10px;align-items:center}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn{background:transparent;border:1px solid rgba(255,255,255,0.14);color:white;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.primary{background:var(--mustard);color:var(--navy);border:none}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>main{max-width:1200px;margin:28px auto;padding:0 20px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls{display:flex;gap:12px;align-items:center;margin-bottom:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.search{flex:1;display:flex}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.search input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(2,34,59,0.08);background:white}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* GRID */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#notesGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));border-radius:var(--card-radius);padding:14px;box-shadow:var(--shadow);min-height:140px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card .meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card h3{margin:0;font-size:16px;color:var(--navy)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card p{margin:0;flex:1;color:rgba(2,34,59,0.8);font-size:14px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* add-card style for stage 0 */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-card{display:grid;place-items:center;border:2px dashed rgba(2,34,59,0.12);background:transparent;color:var(--navy);min-height:200px;border-radius:var(--card-radius);cursor:pointer;transition:transform .18s ease}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-card:hover{transform:translateY(-6px)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-card .plus{font-size:64px;line-height:1;margin-bottom:6px;opacity:0.9}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.add-card .label{font-weight:700}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* small action row */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.actions{display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.icon-btn{border:none;background:transparent;padding:6px;border-radius:8px;cursor:pointer}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* accent band */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.accent-band{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--teal),var(--terracota));margin-top:8px}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* modal */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal-backdrop{position:fixed;inset:0;background:rgba(2,34,59,0.36);display:none;align-items:center;justify-content:center;z-index:60}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal{background:white;border-radius:12px;padding:18px;width:min(720px,96%);box-shadow:0 18px 40px rgba(2,34,59,0.28)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal h2{margin:0 0 8px 0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.modal form{display:grid;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field{display:flex;flex-direction:column}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field label{font-size:12px;color:var(--muted);margin-bottom:6px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field input,.field textarea{padding:10px;border-radius:8px;border:1px solid rgba(2,34,59,0.08);font-size:14px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.field textarea{min-height:120px;resize:vertical}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row{display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.row .field{flex:1}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width:520px){.brand .title{display:none}.controls{flex-direction:column}.row{flex-direction:column}}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ====== MARCA / NAV ====== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="brand"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="logo"&gt;PA&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="title"&gt;Psicoandino Portal&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn" id="btn-import"&gt;Exportar JSON&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn primary" id="btn-new"&gt;Nueva nota&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ====== CONTENIDO PRINCIPAL ====== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="search"&gt;&lt;input id="searchInput" placeholder="Buscar por título o cuerpo..." /&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div style="display:flex;gap:8px;align-items:center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;select id="sortSel" title="Ordenar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="date_desc"&gt;Más reciente&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="date_asc"&gt;Más antiguo&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="title_asc"&gt;Título A→Z&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;option value="title_desc"&gt;Título Z→A&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="notesGrid" aria-live="polite"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- cards inyectados por JS --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ====== MODAL CREAR/VER/EDITAR ====== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h2 id="modalTitle"&gt;Crear nota&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;form id="noteForm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="creator"&gt;ID creador&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="creator" name="creator" placeholder="Tu nombre o id" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="date"&gt;Fecha&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="date" name="date" readonly /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="title"&gt;Título&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input id="title" name="title" required /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="field"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;label for="body"&gt;Cuerpo&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;textarea id="body" name="body" required&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="button" class="btn" id="cancelBtn"&gt;Cancelar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button type="submit" class="btn primary" id="saveBtn"&gt;Guardar nota&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/form&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- ====== SCRIPT (LÓGICA) ====== --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* ------------------------------------------</p>
+<p class="p1"><span class="Apple-converted-space">       </span>ESTRUCTURA DE DATOS (modelo de la nota)</p>
+<p class="p1"><span class="Apple-converted-space">       </span>{ id, id_creator, fecha, titulo, cuerpo }</p>
+<p class="p1"><span class="Apple-converted-space">       </span>------------------------------------------ */</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = 'psicoandino_notes_v1';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// UID simple: timestamp + aleatorio</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const uid = () =&gt; Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// CARGAR / GUARDAR (localStorage)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadNotes(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return raw ? JSON.parse(raw) : [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}catch(e){ console.error('Error leyendo almacenamiento:', e); return []; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveNotes(notes){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Referencias DOM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const notesGrid = document.getElementById('notesGrid');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modalBackdrop = document.getElementById('modalBackdrop');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const noteForm = document.getElementById('noteForm');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnNew = document.getElementById('btn-new');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const cancelBtn = document.getElementById('cancelBtn');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dateInput = document.getElementById('date');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const searchInput = document.getElementById('searchInput');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const sortSel = document.getElementById('sortSel');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const btnImport = document.getElementById('btn-import');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let notes = loadNotes();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let editingId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Formato legible de fecha</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function fmtDate(iso){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const d = new Date(iso);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return d.toLocaleString();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Render: filtra, ordena y actualiza DOM</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderNotes(){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const q = (searchInput.value || '').trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let out = notes.slice();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Ordenamiento (complejidad: sort =&gt; O(n log n))</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const sortMode = sortSel.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(sortMode === 'date_desc') out.sort((a,b)=&gt; new Date(b.fecha) - new Date(a.fecha));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(sortMode === 'date_asc') out.sort((a,b)=&gt; new Date(a.fecha) - new Date(b.fecha));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(sortMode === 'title_asc') out.sort((a,b)=&gt; a.titulo.localeCompare(b.titulo));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(sortMode === 'title_desc') out.sort((a,b)=&gt; b.titulo.localeCompare(a.titulo));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Filtrado (O(n))</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(q) out = out.filter(n =&gt; (n.titulo + ' ' + n.cuerpo).toLowerCase().includes(q));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Limpiar contenedor</p>
+<p class="p1"><span class="Apple-converted-space">      </span>notesGrid.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Stage 0: si vacío, mostrar add-card</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(out.length === 0){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const add = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>add.className = 'add-card';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>add.setAttribute('role','button');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>add.innerHTML = `&lt;div style="text-align:center"&gt;&lt;div class="plus"&gt;+&lt;/div&gt;&lt;div class="label"&gt;Crear primera nota&lt;/div&gt;&lt;div style="font-size:12px;margin-top:6px;color:rgba(2,34,59,0.5)"&gt;Pulsa para añadir&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>add.addEventListener('click', ()=&gt; openModal());</p>
+<p class="p1"><span class="Apple-converted-space">        </span>notesGrid.appendChild(add);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Construcción con fragment para minimizar reflujo (O(n) ensamblaje)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const frag = document.createDocumentFragment();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>out.forEach(n =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const card = document.createElement('article');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.className = 'card';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="meta"&gt;&lt;div&gt;ID: ${n.id}&lt;/div&gt;&lt;div&gt;${fmtDate(n.fecha)}&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3&gt;${escapeHtml(n.titulo)}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;${escapeHtml(truncate(n.cuerpo,220))}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="actions" style="margin-top:8px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="icon-btn" data-action="view" title="Ver"&gt;🔍&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="icon-btn" data-action="edit" title="Editar"&gt;✏️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="icon-btn" data-action="delete" title="Eliminar"&gt;🗑️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="accent-band" aria-hidden="true"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Delegación por card</p>
+<p class="p1"><span class="Apple-converted-space">        </span>card.addEventListener('click', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const btn = e.target.closest('button');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(!btn) return;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const act = btn.getAttribute('data-action');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(act === 'view') viewNote(n.id);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(act === 'edit') startEdit(n.id);</p>
+<p class="p1"><span class="Apple-converted-space">          </span>if(act === 'delete') deleteNote(n.id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>frag.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>notesGrid.appendChild(frag);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Helpers</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function truncate(str, len=200){ if(!str) return ''; if(str.length &lt;= len) return str; return str.slice(0,len-1) + '…'; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function escapeHtml(s){ return String(s).replaceAll('&amp;','&amp;amp;').replaceAll('&lt;','&amp;lt;').replaceAll('&gt;','&amp;gt;').replaceAll('"','&amp;quot;'); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Modal: abrir, cerrar, editar, ver</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openModal(prefill){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>editingId = null;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>noteForm.reset();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>dateInput.value = now.toISOString();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(prefill){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>editingId = prefill.id;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('creator').value = prefill.id_creator || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('title').value = prefill.titulo || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('body').value = prefill.cuerpo || '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>dateInput.value = prefill.fecha || dateInput.value;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modalBackdrop.style.display = 'flex';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modalBackdrop.setAttribute('aria-hidden','false');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('title').focus();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeModal(){ modalBackdrop.style.display = 'none'; modalBackdrop.setAttribute('aria-hidden','true'); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function startEdit(id){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = notes.find(x=&gt;x.id===id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!n) return alert('Nota no encontrada');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openModal(n);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function viewNote(id){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const n = notes.find(x=&gt;x.id===id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!n) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>openModal(n);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('creator').setAttribute('readonly','true');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('title').setAttribute('readonly','true');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('body').setAttribute('readonly','true');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('saveBtn').style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cancelBtn.textContent = 'Cerrar';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteNote(id){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(!confirm('Eliminar nota? Esta acción no se puede deshacer.')) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>notes = notes.filter(x=&gt;x.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveNotes(notes);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderNotes();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Submisión del formulario: crear o actualizar</p>
+<p class="p1"><span class="Apple-converted-space">    </span>noteForm.addEventListener('submit', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>e.preventDefault();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const creator = document.getElementById('creator').value.trim() || 'anónimo';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const title = document.getElementById('title').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const body = document.getElementById('body').value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const fecha = dateInput.value || new Date().toISOString();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(editingId){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const idx = notes.findIndex(x=&gt;x.id===editingId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if(idx&gt;-1){</p>
+<p class="p1"><span class="Apple-converted-space">          </span>notes[idx] = {...notes[idx], id_creator:creator, titulo:title, cuerpo:body, fecha};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const newNote = {id: uid(), id_creator:creator, fecha, titulo:title, cuerpo:body};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>notes.push(newNote);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveNotes(notes);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// reset UI posibles cambios por 'view'</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('saveBtn').style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cancelBtn.textContent = 'Cancelar';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('creator').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('title').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('body').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderNotes();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Botones auxiliares y eventos</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cancelBtn.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('saveBtn').style.display = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cancelBtn.textContent = 'Cancelar';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('creator').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('title').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById('body').removeAttribute('readonly');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>closeModal();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnNew.addEventListener('click', ()=&gt; openModal());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('keydown', (e)=&gt;{ if(e.key==='Escape') closeModal(); });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Para producción: se recomienda debounce en input de búsqueda</p>
+<p class="p1"><span class="Apple-converted-space">    </span>searchInput.addEventListener('input', ()=&gt; renderNotes());</p>
+<p class="p1"><span class="Apple-converted-space">    </span>sortSel.addEventListener('change', ()=&gt; renderNotes());</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Export simple a JSON</p>
+<p class="p1"><span class="Apple-converted-space">    </span>btnImport.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([JSON.stringify(notes, null, 2)], {type:'application/json'});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement('a'); a.href = url; a.download = 'psicoandino-notes.json'; a.click(); URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Inicial</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderNotes();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* -------------------------</p>
+<p class="p1"><span class="Apple-converted-space">       </span>NOTAS DE OPTIMIZACIÓN / TEORÍA</p>
+<p class="p1"><span class="Apple-converted-space">       </span>- Operaciones en cliente:</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* loadNotes/saveNotes usan localStorage (síncrono). Para N pequeñas (&lt;1000) es aceptable.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Búsqueda actual: O(n) por filtro; ordenamiento: O(n log n).</p>
+<p class="p1"><span class="Apple-converted-space">       </span>- Para escalar:</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Migrar persistencia a Firestore / API: consultas indexadas y sincronización en tiempo real.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Debounce (por ejemplo 200-300ms) en searchInput para reducir re-render durante tipeo.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Si notas &gt;&gt; 500, usar paginación o virtualización (virtual-scroll) para mantener FPS.</p>
+<p class="p1"><span class="Apple-converted-space">       </span>- Seguridad y concurrencia:</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Si migras a servidor, añade autenticación (Google OAuth) y reglas de seguridad (Firestore rules).</p>
+<p class="p1"><span class="Apple-converted-space">       </span>- Límite de localStorage: ~5 MB por dominio; si cada nota es 2 KB, eso son ~2500 notas (estimación).</p>
+<p class="p1"><span class="Apple-converted-space">       </span>- Render: uso de DocumentFragment minimiza reflow; si implementas updates frecuentes considera diff incremental (React/Preact/Svelte).</p>
+<p class="p1"><span class="Apple-converted-space">       </span>------------------------- */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
